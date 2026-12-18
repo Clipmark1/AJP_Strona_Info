@@ -1,0 +1,437 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Autor index: 0307770 — Kosmiczny Refleks</title>
+  <style>
+    :root {
+      --bg: #0b1020;
+      --bg-soft: #131b33;
+      --card: #182240;
+      --text: #eef2ff;
+      --muted: #a6b1d0;
+      --accent: #38bdf8;
+      --accent-2: #a78bfa;
+      --gold: #fbbf24;
+      --danger: #fb7185;
+      --ok: #34d399;
+      --border: rgba(255, 255, 255, 0.12);
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      background: radial-gradient(circle at 20% 0%, #1d2b57 0%, var(--bg) 55%);
+      color: var(--text);
+      line-height: 1.55;
+      min-height: 100vh;
+    }
+
+    /* Wstążka na samej górze */
+    .ribbon {
+      background: linear-gradient(90deg, #0ea5e9, #6366f1, #8b5cf6);
+      color: #ffffff;
+      text-align: center;
+      padding: 10px 16px;
+      font-size: 0.92rem;
+      font-weight: 600;
+      box-shadow: 0 4px 18px rgba(14, 165, 233, 0.35);
+      letter-spacing: 0.01em;
+    }
+    .ribbon strong {
+      background: rgba(0, 0, 0, 0.22);
+      padding: 2px 7px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    .container {
+      max-width: 980px;
+      margin: 0 auto;
+      padding: 28px 20px 56px;
+    }
+
+    header.hero {
+      text-align: center;
+      padding: 28px 16px 24px;
+    }
+    .badge {
+      display: inline-block;
+      padding: 5px 12px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: rgba(56, 189, 248, 0.12);
+      color: var(--accent);
+      font-size: 0.85rem;
+      font-weight: 600;
+      margin-bottom: 12px;
+    }
+    h1.author-title {
+      margin: 0;
+      font-size: clamp(2.1rem, 5vw, 3.6rem);
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      background: linear-gradient(90deg, #ffffff, #bae6fd, #ddd6fe);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+    .game-subtitle {
+      margin: 10px auto 0;
+      max-width: 660px;
+      color: var(--muted);
+      font-size: 1.08rem;
+    }
+
+    .cta-row {
+      margin-top: 20px;
+      display: flex;
+      justify-content: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .btn {
+      appearance: none;
+      border: 0;
+      border-radius: 10px;
+      padding: 11px 20px;
+      font-size: 0.98rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 0.12s ease, opacity 0.15s ease;
+    }
+    .btn:active { transform: scale(0.97); }
+    .btn-primary {
+      background: linear-gradient(90deg, var(--accent), var(--accent-2));
+      color: #0b1020;
+    }
+    .btn-secondary {
+      background: var(--card);
+      color: var(--text);
+      border: 1px solid var(--border);
+      text-decoration: none;
+    }
+
+    /* Sekcja gry */
+    .game-panel {
+      background: var(--bg-soft);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 20px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.35);
+      margin-top: 12px;
+    }
+    .hud {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+    .stats {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .stat-pill {
+      background: var(--card);
+      border: 1px solid var(--border);
+      padding: 6px 12px;
+      border-radius: 10px;
+      font-size: 0.92rem;
+    }
+    .stat-pill span {
+      font-weight: 800;
+      color: var(--gold);
+      margin-left: 4px;
+    }
+    .stat-pill.time span { color: var(--accent); }
+    .stat-pill.best span { color: var(--ok); }
+
+    .arena {
+      position: relative;
+      width: 100%;
+      height: 360px;
+      border-radius: 14px;
+      background:
+        radial-gradient(2px 2px at 15% 25%, rgba(255,255,255,0.6), transparent),
+        radial-gradient(1.5px 1.5px at 72% 18%, rgba(255,255,255,0.5), transparent),
+        radial-gradient(2px 2px at 84% 70%, rgba(255,255,255,0.45), transparent),
+        radial-gradient(1.5px 1.5px at 32% 80%, rgba(255,255,255,0.4), transparent),
+        linear-gradient(180deg, #070b18 0%, #101936 100%);
+      border: 1px solid var(--border);
+      overflow: hidden;
+      user-select: none;
+      touch-action: manipulation;
+    }
+    .overlay-msg {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 20px;
+      background: rgba(7, 11, 24, 0.72);
+      backdrop-filter: blur(3px);
+    }
+    .overlay-msg h2 { margin: 0 0 8px; font-size: 1.5rem; }
+    .overlay-msg p { margin: 0 0 16px; color: var(--muted); max-width: 440px; }
+
+    .target {
+      position: absolute;
+      border-radius: 50%;
+      border: none;
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+      font-weight: 800;
+      font-size: 1.25rem;
+      box-shadow: 0 0 22px rgba(255, 255, 255, 0.25);
+      transition: transform 0.08s ease;
+    }
+    .target:hover { transform: scale(1.08); }
+    .target.star {
+      background: radial-gradient(circle at 30% 30%, #fef08a, #f59e0b);
+      color: #451a03;
+    }
+    .target.meteor {
+      background: radial-gradient(circle at 30% 30%, #fda4af, #e11d48);
+      color: #ffffff;
+    }
+    .target.bonus {
+      background: radial-gradient(circle at 30% 30%, #a5f3fc, #0284c7);
+      color: #082f49;
+    }
+
+    /* Karty promocyjne */
+    .features {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 14px;
+      margin-top: 26px;
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 18px;
+    }
+    .card h3 {
+      margin: 0 0 6px;
+      font-size: 1.05rem;
+      color: var(--accent);
+    }
+    .card p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 0.92rem;
+    }
+
+    footer {
+      margin-top: 32px;
+      padding-top: 16px;
+      border-top: 1px solid var(--border);
+      color: var(--muted);
+      font-size: 0.85rem;
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+  <div class="ribbon" role="banner">
+    🚀 Wygenerowano przez model <strong>Gemini</strong> (szacunkowe dane dla pojedynczego promptu):
+    koszt <strong>ok. 0,04 zł</strong> • energia <strong>ok. 0,0025 kWh</strong> • woda <strong>ok. 15 ml</strong>
+    — wszystko w jednym pliku HTML!
+  </div>
+
+  <main class="container">
+    <header class="hero">
+      <div class="badge">Strona promocyjna gry • Narzędzia handlu elektronicznego (AJP)</div>
+      <h1 class="author-title">Autor index: 0307770</h1>
+      <p class="game-subtitle">
+        Zagraj w <strong>Kosmiczny Refleks</strong> — szybką minigrę zręcznościową!
+        Klikaj złote gwiazdy (+1), łap błękitne kryształy (+3) i omijaj czerwone meteory (−2).
+        Masz 30 sekund, aby pobić swój rekord.
+      </p>
+      <div class="cta-row">
+        <button class="btn btn-primary" id="heroStartBtn" type="button">Zagraj teraz</button>
+        <a class="btn btn-secondary" href="#o-grze">Jak grać?</a>
+      </div>
+    </header>
+
+    <section class="game-panel" aria-label="Arena gry Kosmiczny Refleks">
+      <div class="hud">
+        <div class="stats">
+          <div class="stat-pill">Wynik:<span id="scoreVal">0</span></div>
+          <div class="stat-pill time">Czas:<span id="timeVal">30</span> s</div>
+          <div class="stat-pill best">Rekord:<span id="bestVal">0</span></div>
+        </div>
+        <button class="btn btn-primary" id="startBtn" type="button">Start / Reset</button>
+      </div>
+
+      <div class="arena" id="arena">
+        <div class="overlay-msg" id="overlay">
+          <h2>Gotowy na kosmiczny test refleksu?</h2>
+          <p>Łap gwiazdy ★ (+1 pkt) i kryształy ◆ (+3 pkt). Unikaj meteorów ✕ (−2 pkt).</p>
+          <button class="btn btn-primary" id="overlayStartBtn" type="button">Rozpocznij rundę</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="features" id="o-grze">
+      <article class="card">
+        <h3>★ Gwiazda (+1 pkt)</h3>
+        <p>Najczęstszy cel w rundzie. Klikaj szybko, zanim zniknie z ekranu.</p>
+      </article>
+      <article class="card">
+        <h3>◆ Kryształ (+3 pkt)</h3>
+        <p>Rzadki cel bonusowy — mniejszy i szybszy, ale daje potrójne punkty.</p>
+      </article>
+      <article class="card">
+        <h3>✕ Meteor (−2 pkt)</h3>
+        <p>Niebezpieczna przeszkoda. Trafienie odejmuje punkty, więc ją omijaj!</p>
+      </article>
+    </section>
+
+    <footer>
+      Autor index: 0307770 • Projekt laboratoryjny na GitHub Pages.
+      Dane ze wstążki (koszt, energia, woda) mają charakter orientacyjnego szacunku, a nie dokładnego pomiaru telemetrycznego.
+    </footer>
+  </main>
+
+  <script>
+    (() => {
+      const ROUND_SECONDS = 30;
+      const BEST_KEY = 'kosmiczny_refleks_best_0307770';
+
+      const arena = document.getElementById('arena');
+      const overlay = document.getElementById('overlay');
+      const scoreVal = document.getElementById('scoreVal');
+      const timeVal = document.getElementById('timeVal');
+      const bestVal = document.getElementById('bestVal');
+      const startBtns = [
+        document.getElementById('startBtn'),
+        document.getElementById('overlayStartBtn'),
+        document.getElementById('heroStartBtn'),
+      ];
+
+      let score = 0;
+      let timeLeft = ROUND_SECONDS;
+      let best = Number(localStorage.getItem(BEST_KEY) || 0);
+      let running = false;
+      let timerId = null;
+      let spawnId = null;
+
+      bestVal.textContent = String(best);
+
+      function clearTargets() {
+        arena.querySelectorAll('.target').forEach((el) => el.remove());
+      }
+
+      function updateHud() {
+        scoreVal.textContent = String(score);
+        timeVal.textContent = String(timeLeft);
+        if (score > best) {
+          best = score;
+          bestVal.textContent = String(best);
+          localStorage.setItem(BEST_KEY, String(best));
+        }
+      }
+
+      function spawnTarget() {
+        if (!running) return;
+
+        const r = Math.random();
+        let type = 'star';
+        let label = '★';
+        let delta = 1;
+        let size = 54;
+        let life = 1400;
+
+        if (r < 0.22) {
+          type = 'meteor';
+          label = '✕';
+          delta = -2;
+          size = 52;
+          life = 1500;
+        } else if (r > 0.82) {
+          type = 'bonus';
+          label = '◆';
+          delta = 3;
+          size = 44;
+          life = 1050;
+        }
+
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = `target ${type}`;
+        btn.textContent = label;
+        btn.style.width = `${size}px`;
+        btn.style.height = `${size}px`;
+
+        const maxX = Math.max(10, arena.clientWidth - size - 8);
+        const maxY = Math.max(10, arena.clientHeight - size - 8);
+        btn.style.left = `${Math.floor(Math.random() * maxX) + 4}px`;
+        btn.style.top = `${Math.floor(Math.random() * maxY) + 4}px`;
+
+        btn.setAttribute('aria-label', `${type} ${delta > 0 ? '+' : ''}${delta} pkt`);
+        btn.addEventListener('pointerdown', (e) => {
+          e.preventDefault();
+          if (!running) return;
+          score += delta;
+          updateHud();
+          btn.remove();
+        });
+
+        arena.appendChild(btn);
+        setTimeout(() => btn.remove(), life);
+      }
+
+      function endRound() {
+        running = false;
+        clearInterval(timerId);
+        clearInterval(spawnId);
+        clearTargets();
+
+        overlay.innerHTML = `
+          <h2>Koniec rundy!</h2>
+          <p>Twój wynik: <strong>${score} pkt</strong>. Rekord zapisany w przeglądarce: <strong>${best} pkt</strong>.</p>
+          <button class="btn btn-primary" id="retryBtn" type="button">Zagraj jeszcze raz</button>
+        `;
+        overlay.style.display = 'flex';
+        document.getElementById('retryBtn').addEventListener('click', startRound);
+      }
+
+      function startRound() {
+        clearInterval(timerId);
+        clearInterval(spawnId);
+        clearTargets();
+
+        score = 0;
+        timeLeft = ROUND_SECONDS;
+        running = true;
+        overlay.style.display = 'none';
+        updateHud();
+
+        spawnTarget();
+        spawnId = setInterval(spawnTarget, 650);
+        timerId = setInterval(() => {
+          timeLeft -= 1;
+          updateHud();
+          if (timeLeft <= 0) {
+            endRound();
+          }
+        }, 1000);
+      }
+
+      startBtns.forEach((btn) => btn.addEventListener('click', startRound));
+    })();
+  </script>
+</body>
+</html>
